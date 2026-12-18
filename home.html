@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pocket PA - Budget Tracker | MoonLit</title>
+  <style>
+    :root {
+      --bg: #0d110f;
+      --card: #161c19;
+      --border: #24302a;
+      --emerald: #22c55e;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 32px 16px;
+    }
+    .container { max-width: 760px; margin: 0 auto; }
+    .hero {
+      background: var(--card);
+      border: 1px solid #1f3a2b;
+      border-radius: 20px;
+      padding: 32px 26px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: #132a1e;
+      color: var(--emerald);
+      border: 1px solid #1f3a2b;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
+    .subtitle { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--emerald); color: #052e16; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h2 { font-size: 18px; color: var(--emerald); margin-bottom: 12px; }
+    ul { padding-left: 20px; color: var(--muted); }
+    li { margin-bottom: 8px; }
+    strong { color: var(--text); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+    }
+    footer a { color: var(--emerald); text-decoration: none; margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <span class="badge">Official App Homepage • MoonLit</span>
+      <h1>Pocket PA - Budget Tracker</h1>
+      <p class="subtitle">
+        An offline-first personal finance and monthly budget tracker for Android. Track daily expenses, manage salary cycles, monitor savings goals, and back up your records privately to your own Google Drive.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.moonlit.pocketpa" target="_blank" rel="noopener">Get it on Google Play</a>
+        <a class="btn btn-secondary" href="https://sarojjha-bit.github.io/Pocket-pa-privacy/">Privacy Policy</a>
+        <a class="btn btn-secondary" href="https://sarojjha-bit.github.io/Pocket-pa-privacy/terms.html">Terms of Service</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Key Features</h2>
+      <ul>
+        <li><strong>Offline-First Tracking:</strong> Log expenses, extra income, and budgets smoothly without needing an internet connection.</li>
+        <li><strong>Custom Salary &amp; Monthly Cycles:</strong> Automatically archive completed budget cycles and review past monthly summaries.</li>
+        <li><strong>Private Google Drive Backup:</strong> Optionally back up, restore, or delete your backup file inside your personal hidden Google Drive <code>appDataFolder</code>.</li>
+        <li><strong>Zero External Servers:</strong> Your financial records stay on your device and in your personal Google Drive—never collected or sold by MoonLit.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>How Google Drive Access Is Used</h2>
+      <p style="color: var(--muted); font-size: 14.5px;">
+        Pocket PA requests only the restricted <code>drive.appdata</code> scope. This lets the app create, read, update, and delete its own hidden backup file (<code>pocketpa_backup.json</code>) on your Google Drive when you tap Back Up, Restore, or Delete Cloud Backup. Pocket PA cannot view or access any of your other Google Drive files or folders.
+      </p>
+    </div>
+
+    <footer>
+      <p>© 2026 MoonLit • Developed by Saroj Jha</p>
+      <p style="margin-top: 6px;">
+        <a href="https://sarojjha-bit.github.io/Pocket-pa-privacy/">Privacy Policy</a> •
+        <a href="https://sarojjha-bit.github.io/Pocket-pa-privacy/terms.html">Terms of Service</a> •
+        <a href="mailto:sarojjha.dev@gmail.com">Contact Support</a>
+      </p>
+    </footer>
+  </div>
+</body>
+</html>
