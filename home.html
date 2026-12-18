@@ -3,119 +3,321 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pocket PA - Budget Tracker | MoonLit</title>
+  <title>Pocket PA - Budget Tracker</title>
   <style>
     :root {
-      --bg: #0d110f;
-      --card: #161c19;
-      --border: #24302a;
+      --bg: #090c0a;
+      --surface: #111613;
+      --border: rgba(255, 255, 255, 0.08);
       --emerald: #22c55e;
-      --text: #f3f4f6;
+      --emerald-dim: rgba(34, 197, 94, 0.12);
+      --text: #f9fafb;
       --muted: #9ca3af;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 50% 0%, rgba(34, 197, 94, 0.10), transparent 55%);
       color: var(--text);
-      line-height: 1.65;
-      padding: 32px 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 760px; margin: 0 auto; }
-    .hero {
-      background: var(--card);
-      border: 1px solid #1f3a2b;
-      border-radius: 20px;
-      padding: 32px 26px;
-      margin-bottom: 20px;
+
+    .wrapper {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .badge {
-      display: inline-block;
-      background: #132a1e;
-      color: var(--emerald);
-      border: 1px solid #1f3a2b;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
+
+    /* Minimal Top Nav */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 28px 0;
     }
-    h1 { font-size: 28px; font-weight: 700; margin-bottom: 10px; }
-    .subtitle { color: var(--muted); font-size: 15.5px; margin-bottom: 22px; }
-    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn {
-      display: inline-block;
-      padding: 11px 18px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+      color: var(--text);
       text-decoration: none;
     }
-    .btn-primary { background: var(--emerald); color: #052e16; }
-    .btn-secondary {
-      background: transparent;
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--text); }
+
+    /* Big Minimal Hero */
+    .hero {
+      text-align: center;
+      padding: 96px 0 88px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--emerald-dim);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      color: var(--emerald);
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 60px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+      margin-bottom: 22px;
+    }
+
+    .hero p {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      max-width: 560px;
+      margin: 0 auto 38px;
+      font-weight: 400;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
+
+    .btn-primary {
+      background: var(--emerald);
+      color: #052e16;
+    }
+
+    .btn-ghost {
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
     }
-    .card {
-      background: var(--card);
+
+    /* Clean 3-Column Feature Grid */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      padding: 24px 0 80px;
+    }
+
+    .feature-card {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 20px;
+      padding: 32px 28px;
+    }
+
+    .feature-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
       margin-bottom: 18px;
     }
-    h2 { font-size: 18px; color: var(--emerald); margin-bottom: 12px; }
-    ul { padding-left: 20px; color: var(--muted); }
-    li { margin-bottom: 8px; }
-    strong { color: var(--text); }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 28px;
+
+    .feature-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
-    footer a { color: var(--emerald); text-decoration: none; margin: 0 8px; }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    /* Minimal Privacy & Drive Transparency Strip */
+    .privacy-strip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 32px;
+      margin-bottom: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .privacy-strip h2 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .privacy-strip p {
+      color: var(--muted);
+      font-size: 14.5px;
+      max-width: 780px;
+    }
+
+    code {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    /* Spacious Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-links a:hover { color: var(--emerald); }
+
+    @media (max-width: 600px) {
+      .hero { padding: 64px 0 56px; }
+      nav { gap: 16px; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="hero">
-      <span class="badge">Official App Homepage • MoonLit</span>
-      <h1>Pocket PA - Budget Tracker</h1>
-      <p class="subtitle">
-        An offline-first personal finance and monthly budget tracker for Android. Track daily expenses, manage salary cycles, monitor savings goals, and back up your records privately to your own Google Drive.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.moonlit.pocketpa" target="_blank" rel="noopener">Get it on Google Play</a>
-        <a class="btn btn-secondary" href="https://sarojjha-bit.github.io/Pocket-pa-privacy/">Privacy Policy</a>
-        <a class="btn btn-secondary" href="https://sarojjha-bit.github.io/Pocket-pa-privacy/terms.html">Terms of Service</a>
-      </div>
-    </div>
+  <div class="wrapper">
+    <header>
+      <a class="brand" href="https://sarojjha-bit.github.io/Pocket-pa-privacy/home.html">
+        <span class="brand-dot"></span>
+        <span>Pocket PA - Budget Tracker</span>
+      </a>
+      <nav>
+        <a href="https://sarojjha-bit.github.io/Pocket-pa-privacy/">Privacy</a>
+        <a href="https://sarojjha-bit.github.io/Pocket-pa-privacy/terms.html">Terms</a>
+        <a href="mailto:sarojjha7742@gmail.com">Contact</a>
+      </nav>
+    </header>
 
-    <div class="card">
-      <h2>Key Features</h2>
-      <ul>
-        <li><strong>Offline-First Tracking:</strong> Log expenses, extra income, and budgets smoothly without needing an internet connection.</li>
-        <li><strong>Custom Salary &amp; Monthly Cycles:</strong> Automatically archive completed budget cycles and review past monthly summaries.</li>
-        <li><strong>Private Google Drive Backup:</strong> Optionally back up, restore, or delete your backup file inside your personal hidden Google Drive <code>appDataFolder</code>.</li>
-        <li><strong>Zero External Servers:</strong> Your financial records stay on your device and in your personal Google Drive—never collected or sold by MoonLit.</li>
-      </ul>
-    </div>
+    <main>
+      <section class="hero">
+        <div class="pill">By MoonLit • Offline-First Android App</div>
+        <h1>Pocket PA - Budget Tracker</h1>
+        <p>
+          Simple, private personal budgeting built for everyday clarity. Track expenses, manage salary cycles, and keep encrypted backups safely on your own Google Drive.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.moonlit.pocketpa" target="_blank" rel="noopener">
+            Download on Google Play
+          </a>
+          <a class="btn btn-ghost" href="https://sarojjha-bit.github.io/Pocket-pa-privacy/">
+            Read Privacy Policy
+          </a>
+        </div>
+      </section>
 
-    <div class="card">
-      <h2>How Google Drive Access Is Used</h2>
-      <p style="color: var(--muted); font-size: 14.5px;">
-        Pocket PA requests only the restricted <code>drive.appdata</code> scope. This lets the app create, read, update, and delete its own hidden backup file (<code>pocketpa_backup.json</code>) on your Google Drive when you tap Back Up, Restore, or Delete Cloud Backup. Pocket PA cannot view or access any of your other Google Drive files or folders.
-      </p>
-    </div>
+      <section class="features">
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Offline-First Speed</h3>
+          <p>
+            Log daily expenses, extra income, and savings targets instantly without needing an internet connection or creating an account.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>Smart Salary Cycles</h3>
+          <p>
+            Customize your monthly cycle start date, track remaining budget in real time, and review archived monthly summaries anytime.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">☁️</div>
+          <h3>Private Drive Backup</h3>
+          <p>
+            Back up, restore, or delete your personal backup file directly inside your hidden Google Drive app folder with one tap.
+          </p>
+        </div>
+      </section>
+
+      <section class="privacy-strip">
+        <h2>Your financial data belongs only to you</h2>
+        <p>
+          Pocket PA operates with zero external servers. When you connect Google Drive, the app uses only the restricted <code>drive.appdata</code> scope to manage its own hidden backup file (<code>pocketpa_backup.json</code>)—never accessing your personal Drive files or folders. Learn more in our
+          <a href="https://sarojjha-bit.github.io/Pocket-pa-privacy/" style="color: var(--emerald); text-decoration: none;">Privacy Policy</a>.
+        </p>
+      </section>
+    </main>
 
     <footer>
-      <p>© 2026 MoonLit • Developed by Saroj Jha</p>
-      <p style="margin-top: 6px;">
-        <a href="https://sarojjha-bit.github.io/Pocket-pa-privacy/">Privacy Policy</a> •
-        <a href="https://sarojjha-bit.github.io/Pocket-pa-privacy/terms.html">Terms of Service</a> •
-        <a href="mailto:sarojjha.dev@gmail.com">Contact Support</a>
-      </p>
+      <div>© 2026 MoonLit • Saroj Jha</div>
+      <div class="footer-links">
+        <a href="https://sarojjha-bit.github.io/Pocket-pa-privacy/">Privacy Policy</a>
+        <a href="https://sarojjha-bit.github.io/Pocket-pa-privacy/terms.html">Terms of Service</a>
+        <a href="mailto:sarojjha7742@gmail.com">sarojjha7742@gmail.com</a>
+      </div>
     </footer>
   </div>
 </body>
